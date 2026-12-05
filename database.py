@@ -105,3 +105,15 @@ def reject_request(db_file, number):
 
 def all_bookings(db_file):
     return query_all(db_file, "SELECT * FROM bookings")
+
+
+def bookings_by_class(db_file):
+    return query_all(
+        db_file, "SELECT class_id, COUNT(*) AS total FROM bookings GROUP BY class_id"
+    )
+
+
+def set_class_spots(db_file, name, spots_left):
+    return change(
+        db_file, "UPDATE classes SET spots_left = ? WHERE name = ?", (spots_left, name)
+    )

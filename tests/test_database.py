@@ -73,3 +73,27 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.find_booking(db_file, "K500")["class_id"] == "C10"
     assert database.find_request(db_file, number)["status"] == "rejected"
     assert database.waiting_requests(db_file) == []
+
+
+def test_bookings_by_class(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.bookings_by_class(db_file)
+    assert report == [
+        {"class_id": "C10", "total": 1},
+        {"class_id": "C11", "total": 1},
+        {"class_id": "C12", "total": 1},
+        {"class_id": "C13", "total": 1},
+        {"class_id": "C14", "total": 1},
+    ]
+
+
+def test_set_class_spots(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_class_spots(db_file, "Spin", 15)
+    assert database.find_class(db_file, "C10")["spots_left"] == 15
+
+
+def test_set_class_spots_other_rows(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_class_spots(db_file, "Spin", 15)
+    assert database.find_class(db_file, "C11")["spots_left"] == 0
