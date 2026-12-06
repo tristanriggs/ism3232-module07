@@ -51,6 +51,12 @@ def find_class(db_file, class_id):
     return query_one(db_file, "SELECT * FROM classes WHERE class_id = ?", (class_id,))
 
 
+def find_class_by_name(db_file, name):
+    return query_one(
+        db_file, "SELECT * FROM classes WHERE LOWER(name) = LOWER(?)", (name,)
+    )
+
+
 def class_names(db_file):
     rows = query_all(db_file, "SELECT name FROM classes")
     return [row["name"] for row in rows]
@@ -117,3 +123,14 @@ def set_class_spots(db_file, name, spots_left):
     return change(
         db_file, "UPDATE classes SET spots_left = ? WHERE name = ?", (spots_left, name)
     )
+
+
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS bookings")
+    conn.execute("DROP TABLE IF EXISTS classes")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)

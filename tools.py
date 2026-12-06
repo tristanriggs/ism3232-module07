@@ -51,17 +51,28 @@ class NorthlineTools:
                 )
         return "No booking with that ID was found. Booking IDs look like K500."
 
-    def check_class(self, class_id):
-        """Check the available spots in a class.
+    def check_class(self, class_id: str):
+        """Check the schedule and available spots in a class.
 
         Args:
-            class_id: The class ID, like C10.
+            class_id: The class ID or class name, like C10 or Spin.
         """
         for word in class_id.upper().split():
-            fitness_class = database.find_class(self.db_file, word.strip("?.!,"))
+            word = word.strip("?.!,")
+            fitness_class = database.find_class(self.db_file, word)
+
+            if fitness_class is None:
+                fitness_class = database.find_class_by_name(self.db_file, word)
+
             if fitness_class is not None:
-                return f"Class {fitness_class['name']} has {fitness_class['spots_left']} spots left."
-        return "No class with that ID was found. Class IDs look like C10."
+                return (
+                    f"Class {fitness_class['name']} has "
+                    f"{fitness_class['spots_left']} spots left. "
+                    f"It takes place on {fitness_class['day']} "
+                    f"at {fitness_class['time']}."
+                )
+
+        return "No class with that ID or name was found."
 
     def request_class_change(self, booking_id, new_class_id):
         """Ask staff to change a booking to another class.

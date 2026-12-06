@@ -35,9 +35,11 @@ class OllamaModel:
                 messages.append(message)
         try:
             response = chat(model=self.model_name, messages=messages, tools=tools)
-        except ConnectionError:
+        except ConnectionError as e:
+            print("Connection error:", e)
             return None
-        except ResponseError:
+        except ResponseError as e:
+            print("Ollama error:", e)
             return None
         if response.message.tool_calls:
             call = response.message.tool_calls[0]
