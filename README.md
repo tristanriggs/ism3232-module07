@@ -1,5 +1,8 @@
 # Northline Fitness Studio Support Agent
 
+[![Demo video](https://img.youtube.com/vi/8g_oohbXRMU/0.jpg)](https://youtu.be/8g_oohbXRMU)
+
+
 ## What it does
 
 FitBot is a customer support agent for Northline Fitness Studio. It helps members check class schedules, view available spots, look up existing bookings, and request class changes. Staff must approve class change requests before a booking is changed.
